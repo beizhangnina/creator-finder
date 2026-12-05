@@ -1,4 +1,4 @@
-# PitchFinder campaign config — Apodex launch.
+# Creator Finder campaign config — Apodex launch.
 # Sources (red-book, verbatim from site): website www.apodex.com / web app www.apodex.ai /
 #   API platform.apodex.ai / GitHub github.com/ApodexAI / HuggingFace huggingface.co/apodex.
 # Run end-to-end with:  creatorfinder campaign examples/brands/apodex.yaml

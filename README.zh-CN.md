@@ -67,6 +67,51 @@ Creator Finder 把这件事自动化：**全网发现 → 打分 → 分层 → 
 
 > 一次性配置:把 API key 填进 `.env`(见下文)。
 
+### 怎样写好品牌配置
+
+品牌配置就是全部的需求说明，写得好不好直接决定结果。每个字段影响不同的步骤：
+
+| 字段 | 用在哪一步 | 怎么写 |
+|---|---|---|
+| `one_liner` | 打分、分层、pitch | 一句事实描述：产品是什么、带来什么结果。不要写口号。 |
+| `positioning` | 打分、分层、pitch | 4–8 句：解决什么问题、给谁用、哪里不同以及为什么、具体服务哪些领域。LLM 靠它判断一个创作者是否对题。 |
+| `themes` | 发现阶段的搜索词 | 6–10 个创作者真的会写的短语，最重要的放前面。**默认只搜前 `discovery.per_platform_queries` 个（默认 4 个）**，所以顺序很重要。混合品类（"AI for science"）、技术（"test-time reasoning"）和效果（"hallucination-free deep research"）。 |
+| `competitors` | 分层（drop） | 直接竞品，以及它们自营的博客或播客，这样它们的渠道会被 drop，而不是被当成 pitch 对象。 |
+| `do_not` | pitch | 你拿不出证据的说法：数字、客户、路线图。模型不会编造这些。 |
+| `platforms` | 发现 | 只写你要的渠道：`substack`、`blog`、`podcast`、`youtube`。 |
+
+**示例：Apodex**（完整文件：[examples/brands/apodex.yaml](examples/brands/apodex.yaml)）
+
+```yaml
+one_liner: "Apodex — Self-Evolving Heavy-Duty Solver. ... does the deep research to find one
+  and checks every step so you can trust the result."
+positioning: >
+  A model that thinks, verifies, and rewrites itself ... Three pillars: Verified Reasoning,
+  Causal Discovery, Self Evolution. Built for high-stakes domains: scientific research
+  (biomedical, clinical reasoning, materials science, genomics) and enterprise
+  (finance and risk, legal and compliance, software engineering).
+themes:            # 默认只搜前 4 个
+  - verifiable AI
+  - heavy-duty solver
+  - AI for science
+  - self-evolving AI
+  - post-training
+  - reinforcement learning from verifiable rewards
+  - test-time reasoning
+competitors: [OpenAI o3 research, Gemini thinking, Kimi k2 thinking, axiommath.ai]
+do_not: [fabricated benchmark numbers or percentages, named customers or logos]
+```
+
+好在哪里：positioning 写出了具体领域，分层模型就能分清一个生物医药 AI 的 newsletter（对题）和一个泛 AI 新闻汇总（不太对题）。themes 读起来像 newsletter 的选题，而不是广告语。
+
+常见问题：
+
+- **themes 写成口号**（"the future of trustworthy AI"）：没人会用这种说法写文章，搜不到什么。要用创作者自己会用的词。
+- **themes 太宽**（"AI"）：大量泛泛的结果会把真正重要的垂直创作者挤掉。
+- **positioning 太单薄**（只有一句）：打分没有参照，分层结果会很乱。
+- **不写 competitors**：竞品自营的博客和播客会混进 A 档。
+- **最好的 themes 排在后面**时，把 `per_platform_queries` 调大（比如 6）；每多一个 theme，搜索多花不到 $0.01。
+
 ## 一条命令跑完
 
 ```bash

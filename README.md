@@ -65,6 +65,51 @@ The only required input is `brands/<brand>.yaml`.
 
 Copy `brands/example.yaml` and fill it from approved brand materials. The brand files under `examples/brands/` are examples only.
 
+### Writing a good brand file
+
+The brand file is the whole brief, so its quality decides the result. Each field feeds a different step:
+
+| Field | Used by | Write it like this |
+|---|---|---|
+| `one_liner` | scoring, tiering, pitch angles | One factual sentence: what it is and the result it gives. No slogans. |
+| `positioning` | scoring, tiering, pitch angles | 4–8 sentences: the problem, who it is for, what is different and why, and the concrete domains it serves. This is what the LLM reads to judge whether a creator fits. |
+| `themes` | discovery search queries | 6–10 short phrases a creator would actually write about, most important first. **Only the first `discovery.per_platform_queries` themes (default 4) are searched**, so order matters. Mix the category ("AI for science"), the technique ("test-time reasoning") and the outcome ("hallucination-free deep research"). |
+| `competitors` | tiering (drop) | Direct competitors and their owned blogs or podcasts, so their own channels are dropped instead of pitched. |
+| `do_not` | pitch angles | Claims you cannot back: metrics, customers, roadmap. The model will not invent them. |
+| `platforms` | discovery | Only the channels you want: `substack`, `blog`, `podcast`, `youtube`. |
+
+**Example: Apodex** (full file: [examples/brands/apodex.yaml](examples/brands/apodex.yaml))
+
+```yaml
+one_liner: "Apodex — Self-Evolving Heavy-Duty Solver. ... does the deep research to find one
+  and checks every step so you can trust the result."
+positioning: >
+  A model that thinks, verifies, and rewrites itself ... Three pillars: Verified Reasoning,
+  Causal Discovery, Self Evolution. Built for high-stakes domains: scientific research
+  (biomedical, clinical reasoning, materials science, genomics) and enterprise
+  (finance and risk, legal and compliance, software engineering).
+themes:            # first 4 are searched by default
+  - verifiable AI
+  - heavy-duty solver
+  - AI for science
+  - self-evolving AI
+  - post-training
+  - reinforcement learning from verifiable rewards
+  - test-time reasoning
+competitors: [OpenAI o3 research, Gemini thinking, Kimi k2 thinking, axiommath.ai]
+do_not: [fabricated benchmark numbers or percentages, named customers or logos]
+```
+
+Why it works: the positioning names concrete domains, so the tiering model can tell a biomedical-AI newsletter (relevant) from a generic AI-news roundup (weaker fit). The themes read like newsletter topics, not marketing taglines.
+
+Common mistakes:
+
+- **Themes that are slogans** ("the future of trustworthy AI"): nobody writes posts with that phrase, so search finds little. Use the words creators use.
+- **Themes that are too broad** ("AI"): thousands of generic results crowd out the niche creators who matter.
+- **A thin positioning** (one sentence): scoring has nothing to compare against, and tiering becomes noisy.
+- **No competitors**: competitor-owned blogs and podcasts end up in Tier A.
+- **Raise `per_platform_queries`** (for example to 6) if your best themes sit further down the list; each extra theme adds under $0.01 of search.
+
 ## Run a campaign
 
 ```bash
