@@ -130,6 +130,19 @@ Each campaign generates `reports/<brand>-<date>.html`, `.csv` and `.md` with the
 - **Verified context (Glasser web search + LLM)** for selected high-priority creators: recent themes, sourced quotes, a pitch hook
 - A flat CSV that can be moved directly into a spreadsheet or outreach workflow
 
+## Example reports
+
+Four real reports from earlier campaigns, kept as HTML (open them in a browser):
+
+| brand | creators (Tier A / B) | report |
+|---|---|---|
+| Apodex | 98 (42 / 56) | [examples/reports/apodex/report.html](examples/reports/apodex/report.html) |
+| BlockRun | 145 (56 / 89) | [examples/reports/blockrun/report.html](examples/reports/blockrun/report.html) |
+| Chen Institute | 156 (51 / 105) | [examples/reports/chen-institute/report.html](examples/reports/chen-institute/report.html) |
+| Sonilo | 67 (12 / 55) | [examples/reports/sonilo/report.html](examples/reports/sonilo/report.html) |
+
+They are masked for publication: emails and phone numbers are removed, LinkedIn and X handles are shortened to their first letter (for example `linkedin.com/in/j•••`, `@a•••`) and are not links, and each creator shows only the first pitch angle. Creator names, channels, tiers, scores, recent work and sourced quotes are as generated. A real run shows the full contacts and all angles.
+
 ---
 
 ## Individual commands

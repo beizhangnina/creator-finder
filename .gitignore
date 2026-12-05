@@ -2,7 +2,7 @@
 *.db
 __pycache__/
 *.egg-info/
-reports/
+/reports/
 .venv/
 .DS_Store
 *.pyc

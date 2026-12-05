@@ -133,6 +133,19 @@ LLM 价格是每 1M token 的输入 / 输出（美元）。
 
 ---
 
+## 示例报告
+
+之前几次真实 campaign 生成的四份报告(HTML,用浏览器打开):
+
+| 品牌 | 创作者(Tier A / B) | 报告 |
+|---|---|---|
+| Apodex | 98(42 / 56) | [examples/reports/apodex/report.html](examples/reports/apodex/report.html) |
+| BlockRun | 145(56 / 89) | [examples/reports/blockrun/report.html](examples/reports/blockrun/report.html) |
+| Chen Institute | 156(51 / 105) | [examples/reports/chen-institute/report.html](examples/reports/chen-institute/report.html) |
+| Sonilo | 67(12 / 55) | [examples/reports/sonilo/report.html](examples/reports/sonilo/report.html) |
+
+公开版做了遮盖:删除了邮箱和电话;LinkedIn 和 X 账号只保留首字母(如 `linkedin.com/in/j•••`、`@a•••`),且不可点击;每位创作者只显示第一条 pitch 角度。创作者名称、频道、分级、分数、近期作品和带出处的引用保持原样。真实运行会给出完整联系方式和全部角度。
+
 ## 单独命令(也可不跑整条 campaign)
 
 | 命令 | 作用 |
