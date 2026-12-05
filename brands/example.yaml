@@ -1,0 +1,41 @@
+# Copy this file to brands/<your-brand>.yaml and replace every example value.
+brand: example
+
+one_liner: "A concise, factual description of the product."
+
+positioning: >
+  Explain the problem, target user, differentiated approach, and the evidence
+  a creator should understand before deciding whether the product is relevant.
+
+themes:
+  - primary category
+  - key user problem
+  - differentiated technology
+
+competitors:
+  - example competitor
+
+do_not:
+  - fabricated metrics
+  - unannounced customers
+  - unverifiable claims
+
+platforms: [substack, blog, podcast, youtube]
+
+discovery:
+  providers: [glasser, glasser-supplement]   # Glasser: Brave index + Google (Serper)
+  per_platform_queries: 3
+
+tiering:
+  drop_content_farms: true
+
+deepdive:
+  tier: A
+  top_n: 5
+
+budget:
+  max_deepdive: 5
+
+contacts:
+  email: false    # LinkedIn + X only; true adds RSS/about-page/personal-site email discovery
+  paid_linkedin: AB  # paid LinkedIn lookup (~$0.002) when free sources find none: AB | A | off

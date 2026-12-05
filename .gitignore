@@ -1,0 +1,13 @@
+.env
+*.db
+__pycache__/
+*.egg-info/
+reports/
+.venv/
+.DS_Store
+*.pyc
+build/
+dist/
+
+# Local benchmark inputs (earlier campaign reports; may contain contacts) — never commit
+sample reports/
