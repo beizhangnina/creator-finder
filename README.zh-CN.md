@@ -101,18 +101,26 @@ creatorfinder campaign brands/<brand>.yaml
 
 每一步用的具体接口和模型，都以 4 份旧报告为基准测出来（详见 [benchmarks/glasser-search.md](benchmarks/glasser-search.md) 和 [benchmarks/llm-models.md](benchmarks/llm-models.md)）。数据全走 Glasser，LLM 全走 Token360；Sonnet 只在测评里当参照，不做默认。
 
-| 步骤 | 数据接口（Glasser）或模型（Token360） | 价格 | 质量（对照基准） | 备选 / 兜底 |
-|---|---|---|---|---|
-| 发现：全网搜索 | `anyapi:/brave.search` + `serper:/search` 合并 | 每次查询约 $0.002（两家合计） | Tier-A 召回 19%，单个接口最高 15% | 主搜索没结果时用 `serper:/search` |
-| 发现：召回不足时补充 | `exa:/search?type=instant` + `deepseek-v4.1-flash` 抽取 | $0.007/次；$0.30 / $1.20 | 和 Sonnet 抽取结果重合 0.77 | 可设 `PITCHFINDER_DISCOVERY_MODEL` |
-| 相关性打分 | `minimax-m3.1-flash` | $0.15 / $0.60 | 和旧报告排序相关 0.50（Sonnet 0.49） | `deepseek-v4.1-flash` |
-| A / B / drop 分层 | `glm-5.3-flash` | $0.15 / $0.50 | 和旧报告一致 82%（Sonnet 80%） | `glm-5.3` |
-| pitch angle | `minimax-m3.1-flash` | $0.15 / $0.60 | 盲评 7.2/10（Sonnet 自己写的 5.9） | `glm-5.3-flash` |
-| 联系方式：LinkedIn / X | 免费：Substack 数据、创作者自己的页面；LinkedIn 还缺时用 `scrapecreators:/v1/linkedin/search/posts` 搜帖子 | 免费；约 $0.002/人 | LinkedIn 23 人里 9 人和报告一致，没有明显找错；X 8 人里 4 人 | `anyapi:/linkedin.search_profiles_thin`（$0.032，命中更低） |
-| 深验取证 | Glasser 搜索 + `firecrawl:/v2/scrape` 抓页 | 每人约 $0.01 | 5/5 页面成功 | `anyapi:/web.scrape` |
-| 深验汇总 | `deepseek-v4.1-flash` | $0.30 / $1.20 | 不在证据里的引语 0 条（Sonnet 也是 0） | `glm-5.3-flash` |
+| 步骤 | 默认方案 | 价格 | 测评结果 |
+|---|---|---|---|
+| 全网搜索 | Brave + Serper 合并 | $0.002 / 次 | Tier-A 召回 19%（单个接口最高 15%） |
+| 补充发现 | Exa + `deepseek-v4.1-flash` | $0.007 / 次 | 和 Sonnet 重合 0.77 |
+| 相关性打分 | `minimax-m3.1-flash` | $0.15 / $0.60 | 排序相关 0.50（Sonnet 0.49） |
+| A / B / drop 分层 | `glm-5.3-flash` | $0.15 / $0.50 | 一致率 82%（Sonnet 80%） |
+| pitch angle | `minimax-m3.1-flash` | $0.15 / $0.60 | 盲评 7.2 / 10（Sonnet 5.9） |
+| LinkedIn / X | 先用免费来源，再搜 LinkedIn 帖子 | $0–0.002 / 人 | LinkedIn 9 / 23，X 4 / 8 一致 |
+| 深验取证 | Glasser 搜索 + Firecrawl | $0.01 / 人 | 5 / 5 页面成功 |
+| 深验汇总 | `deepseek-v4.1-flash` | $0.30 / $1.20 | 无出处的引语 0 条（Sonnet 0） |
 
 LLM 价格是每 1M token 的输入 / 输出（美元）。
+
+具体接口和备选：
+
+- **全网搜索：** `anyapi:/brave.search` + `serper:/search`；主搜索没结果时只用 `serper:/search`。
+- **补充发现：** `exa:/search?type=instant`；模型可用 `PITCHFINDER_DISCOVERY_MODEL` 改。
+- **打分 / 分层 / pitch / 深验汇总的备选模型：** 依次为 `deepseek-v4.1-flash`、`glm-5.3`、`glm-5.3-flash`、`glm-5.3-flash`。
+- **LinkedIn / X：** 先读 Substack 作者数据和创作者自己的页面（免费）；LinkedIn 还缺时用 `scrapecreators:/v1/linkedin/search/posts`；备选 `anyapi:/linkedin.search_profiles_thin`（$0.032，命中更低）。LinkedIn 没有明显找错的。
+- **深验取证：** `firecrawl:/v2/scrape`；备选 `anyapi:/web.scrape`。
 
 ## 你拿到的 output
 
