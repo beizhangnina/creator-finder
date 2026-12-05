@@ -177,14 +177,14 @@ Each campaign generates `reports/<brand>-<date>.html`, `.csv` and `.md` with the
 
 ## Example reports
 
-Four real reports from earlier campaigns, kept as HTML (open them in a browser):
+Four real reports from earlier campaigns, viewable online:
 
 | brand | creators (Tier A / B) | report |
 |---|---|---|
-| Apodex | 98 (42 / 56) | [examples/reports/apodex/report.html](examples/reports/apodex/report.html) |
-| BlockRun | 145 (56 / 89) | [examples/reports/blockrun/report.html](examples/reports/blockrun/report.html) |
-| Chen Institute | 156 (51 / 105) | [examples/reports/chen-institute/report.html](examples/reports/chen-institute/report.html) |
-| Sonilo | 67 (12 / 55) | [examples/reports/sonilo/report.html](examples/reports/sonilo/report.html) |
+| Apodex | 98 (42 / 56) | [view report](https://beizhangnina.github.io/creator-finder/examples/reports/apodex/report.html) · [source](examples/reports/apodex/report.html) |
+| BlockRun | 145 (56 / 89) | [view report](https://beizhangnina.github.io/creator-finder/examples/reports/blockrun/report.html) · [source](examples/reports/blockrun/report.html) |
+| Chen Institute | 156 (51 / 105) | [view report](https://beizhangnina.github.io/creator-finder/examples/reports/chen-institute/report.html) · [source](examples/reports/chen-institute/report.html) |
+| Sonilo | 67 (12 / 55) | [view report](https://beizhangnina.github.io/creator-finder/examples/reports/sonilo/report.html) · [source](examples/reports/sonilo/report.html) |
 
 They are masked for publication: emails and phone numbers are removed, LinkedIn and X handles are shortened to their first letter (for example `linkedin.com/in/j•••`, `@a•••`) and are not links, and each creator shows only the first pitch angle. Creator names, channels, tiers, scores, recent work and sourced quotes are as generated. A real run shows the full contacts and all angles.
 
